@@ -1,0 +1,28 @@
+class Solution:
+    def countPyramids(self, grid: List[List[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+
+        def count(grid):
+            dp = [[0] * n for _ in range(m)]
+            total = 0
+
+            for i in range(m):
+                for j in range(n):
+                    if grid[i][j] == 0:
+                        continue
+
+                    dp[i][j] = 1
+
+                    if i > 0 and 0 < j < n - 1:
+                        dp[i][j] = 1 + min(
+                            dp[i - 1][j - 1],
+                            dp[i - 1][j],
+                            dp[i - 1][j + 1]
+                        )
+
+                    total += dp[i][j] - 1
+
+            return total
+
+        return count(grid) + count(grid[::-1])
+        
